@@ -6,10 +6,10 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.interswitch</groupId>
-    <artifactId>bank-payment</artifactId>
+    <artifactId>interswitch-payment-host</artifactId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
-    <name>Interswitch Bank payment</name>
+    <name>Interswitch Issuer payment host</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -23,15 +23,11 @@
         <jjwt.version>0.12.5</jjwt.version>
     </properties>
 
-
     <modules>
-        <module>shared-lib</module>
         <module>api-gateway</module>
-        <module>user-service</module>
-        <module>account-service</module>
-        <module>payment-service</module>
-        <module>transfer-service</module>
-        <module>ledger-service</module>
+        <module>switch-service</module>
+        <module>settlement-service</module>
+        <module>payment-authorization-service</module>
         <module>notification-service</module>
         <module>audit-service</module>
     </modules>
@@ -50,13 +46,6 @@
             </dependency>
 
 
-            <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-dependencies</artifactId>
-                <version>2025.0.0</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
 
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
@@ -67,11 +56,11 @@
             </dependency>
 
             <!-- Internal shared library -->
-            <dependency>
-                <groupId>com.interswitch</groupId>
-                <artifactId>shared-lib</artifactId>
-                <version>${project.version}</version>
-            </dependency>
+<!--            <dependency>-->
+<!--                <groupId>com.interswitch</groupId>-->
+<!--                <artifactId>shared-lib</artifactId>-->
+<!--                <version>${project.version}</version>-->
+<!--            </dependency>-->
 
             <!-- JWT -->
             <dependency>
@@ -150,29 +139,5 @@
         </pluginManagement>
     </build>
 
-    <pluginRepositories>
-        <pluginRepository>
-            <id>archiva.repo</id>
-            <name>Archiva Repository</name>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-            <url>http://172.25.20.29/repository/internal/</url>
-        </pluginRepository>
-        <pluginRepository>
-            <id>archiva.snapshot</id>
-            <name>Archiva Snapshots</name>
-            <releases>
-                <enabled>false</enabled>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-            <url>http://172.25.20.29/repository/snapshots/</url>
-        </pluginRepository>
-    </pluginRepositories>
 
 </project>
