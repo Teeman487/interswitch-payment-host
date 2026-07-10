@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Annotation profile for interswitch-capstone" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.30/lombok-1.18.30.jar" />
+        </processorPath>
+        <module name="interswitch-payment-host" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="api-gateway" target="17" />
+      <module name="audit-service" target="17" />
+      <module name="core-banking-service" target="1.5" />
+      <module name="notification-service" target="17" />
+      <module name="payment-authorization-service" target="17" />
+      <module name="payment-service" target="1.5" />
+      <module name="settlement-service" target="17" />
+      <module name="shared-lib" target="1.5" />
+      <module name="switch-service" target="17" />
+      <module name="transfer-service" target="1.5" />
+      <module name="user-service" target="1.5" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="interswitch-payment-host" options="-parameters" />
+    </option>
+  </component>
+</project>
